@@ -1,0 +1,64 @@
+
+const data = [
+  {key:'house-dark', img:'assets/house-dark-hero.webp'},
+  {key:'house-light', img:'assets/house-light-hero.webp'},
+  {key:'video', img:'assets/video-hero-clean.webp'},
+  {key:'access', img:'assets/access-hero-clean.webp'},
+  {key:'intercom', img:'assets/intercom-hero-clean.webp'},
+  {key:'security', img:'assets/security-hero-clean.webp'}
+];
+
+let active = 0;
+let timer = null;
+const heroBg = document.querySelector('.home-hero .hero-bg');
+const cards = [...document.querySelectorAll('.service-card[data-index]')];
+
+function setActive(index, user=false){
+  active = index;
+  cards.forEach((c,i)=>c.classList.toggle('active',i+2===index));
+  if(heroBg){
+    heroBg.style.opacity = '0';
+    setTimeout(()=>{
+      heroBg.style.backgroundImage = `url('${data[index].img}')`;
+      heroBg.style.opacity = '1';
+      heroBg.style.transform = 'scale(1.055)';
+      setTimeout(()=> heroBg.style.transform = 'scale(1.035)', 1400);
+    },260);
+  }
+  if(user) restart();
+}
+function restart(){
+  clearInterval(timer);
+  timer=setInterval(()=>setActive((active+1)%data.length),5200);
+}
+cards.forEach((c,i)=>{
+  c.addEventListener('mouseenter',()=>setActive(i+2,true));
+  c.addEventListener('focusin',()=>setActive(i+2,true));
+});
+if(heroBg) restart();
+
+const menuBtn=document.querySelector('.menu-btn');
+const mobileNav=document.querySelector('.mobile-nav');
+if(menuBtn && mobileNav){
+  menuBtn.addEventListener('click',()=>mobileNav.classList.toggle('open'));
+}
+
+// subtle parallax desktop
+const hero=document.querySelector('.hero');
+if(hero && window.matchMedia('(min-width: 901px)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let tx=0,ty=0,cx=0,cy=0,raf;
+  hero.addEventListener('mousemove',e=>{
+    const r=hero.getBoundingClientRect();
+    tx=(e.clientX-r.left)/r.width-.5;
+    ty=(e.clientY-r.top)/r.height-.5;
+    if(!raf) raf=requestAnimationFrame(tick);
+  });
+  hero.addEventListener('mouseleave',()=>{tx=ty=0;if(!raf)raf=requestAnimationFrame(tick)});
+  function tick(){
+    cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
+    const bg=hero.querySelector('.hero-bg');
+    if(bg) bg.style.translate=`${cx*-10}px ${cy*-7}px`;
+    raf=null;
+    if(Math.abs(tx-cx)>.001 || Math.abs(ty-cy)>.001) raf=requestAnimationFrame(tick);
+  }
+}

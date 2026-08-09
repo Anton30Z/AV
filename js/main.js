@@ -2,26 +2,39 @@
 const data = [
   {key:'house-dark', img:'assets/house-dark-hero.webp'},
   {key:'house-light', img:'assets/house-light-hero.webp'},
-  {key:'video', img:'assets/video-hero-clean.webp'},
-  {key:'access', img:'assets/access-hero-clean.webp'},
-  {key:'intercom', img:'assets/intercom-hero-clean.webp'},
-  {key:'security', img:'assets/security-hero-clean.webp'}
+  {key:'video', img:'assets/video-hero-clean.webp', title:'VIDEO', ru:'Видеонаблюдение'},
+  {key:'access', img:'assets/access-hero-clean.webp', title:'ACCESS', ru:'СКУД'},
+  {key:'intercom', img:'assets/intercom-hero-clean.webp', title:'INTERCOM', ru:'Домофония'},
+  {key:'security', img:'assets/security-hero-clean.webp', title:'SECURITY', ru:'Охранные системы'}
 ];
 
 let active = 0;
 let timer = null;
 const heroBg = document.querySelector('.home-hero .hero-bg');
+const homeHero = document.querySelector('.home-hero');
+const heroCaption = document.querySelector('.hero-caption');
+const heroCaptionTitle = document.querySelector('[data-hero-title]');
+const heroCaptionRu = document.querySelector('[data-hero-ru]');
 const cards = [...document.querySelectorAll('.service-card[data-index]')];
+let imageSwapTimer = null;
 
 function setActive(index, user=false){
   active = index;
   cards.forEach((c,i)=>c.classList.toggle('active',i+2===index));
   if(heroBg){
+    homeHero?.classList.remove('has-caption');
+    heroCaption?.setAttribute('aria-hidden','true');
     heroBg.style.opacity = '0';
-    setTimeout(()=>{
+    clearTimeout(imageSwapTimer);
+    imageSwapTimer=setTimeout(()=>{
       heroBg.style.backgroundImage = `url('${data[index].img}')`;
       heroBg.style.opacity = '1';
       heroBg.style.transform = 'scale(1.055)';
+      if(heroCaptionTitle) heroCaptionTitle.textContent = data[index].title || '';
+      if(heroCaptionRu) heroCaptionRu.textContent = data[index].ru || '';
+      const showCaption = Boolean(data[index].title);
+      homeHero?.classList.toggle('has-caption',showCaption);
+      heroCaption?.setAttribute('aria-hidden',String(!showCaption));
       setTimeout(()=> heroBg.style.transform = 'scale(1.035)', 1400);
     },260);
   }

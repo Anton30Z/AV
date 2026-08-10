@@ -18,7 +18,9 @@ body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans)}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 button{font:inherit}
-.shell{width:100%;max-width:none;margin:0;background:var(--paper);border-radius:0;overflow:hidden;box-shadow:none}
+.shell{position:relative;isolation:isolate;width:100%;max-width:none;margin:0;background:var(--paper);border-radius:0;overflow:hidden;box-shadow:none}
+.matrix-rain{position:fixed;z-index:0;inset:0;width:100vw;height:100vh;pointer-events:none}
+.shell>main{position:relative;z-index:1}
 .site-header{height:78px;background:linear-gradient(90deg,#0c1112,#171a1a);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 42px;position:relative;z-index:20}
 .header-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--serif);font-size:19px;letter-spacing:.055em;white-space:nowrap;color:#f7f3ec}
 .brand{display:flex;align-items:center;gap:13px}
@@ -51,8 +53,9 @@ button{font:inherit}
 .hero-sub .dot{color:var(--gold-2);padding:0 10px}
 
 .services{display:flex;gap:16px;padding:0 34px 34px;margin-top:-46px;position:relative;z-index:5}
-.service-card{position:relative;isolation:isolate;flex:1 1 25%;min-width:0;height:440px;border:1px solid var(--line);border-radius:18px;background:#17130f;color:#fff;overflow:hidden;transition:flex .45s cubic-bezier(.2,.7,.2,1),transform .35s ease,box-shadow .35s ease}
-.service-card:hover{flex-grow:1.65;transform:translateY(-6px);box-shadow:0 18px 35px rgba(32,25,18,.12)}
+.service-card{position:relative;isolation:isolate;flex:1 1 25%;min-width:0;height:440px;border:0;border-radius:18px;background:#17130f;color:#fff;overflow:hidden;box-shadow:0 22px 46px rgba(20,16,11,.38),0 7px 16px rgba(20,16,11,.28);transition:flex .45s cubic-bezier(.2,.7,.2,1),transform .35s ease,box-shadow .35s ease}
+.service-card::after{content:"";position:absolute;z-index:4;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 3px 5px rgba(255,255,255,.28),inset 0 -4px 7px rgba(0,0,0,.58),inset 3px 0 5px rgba(255,255,255,.12),inset -3px 0 6px rgba(0,0,0,.34)}
+.service-card:hover{flex-grow:1.65;transform:translateY(-6px);box-shadow:0 30px 58px rgba(20,16,11,.44),0 10px 20px rgba(20,16,11,.32)}
 .service-media{position:absolute;z-index:0;inset:0;height:100%;background-size:cover;background-position:center}
 .service-card:nth-child(1) .service-media{background-position:25% center}
 .service-card:nth-child(2) .service-media{background-position:24% center}
@@ -104,6 +107,8 @@ button{font:inherit}
 @media(min-width:901px){
   .home-hero::before{display:none}
   .home-hero .hero-bg{inset:0;background-size:cover;transform:none!important;translate:none!important}
+  .service-title,.service-ru{transform:translateY(-10px)}
+  .service-ru{font-size:19px}
 }
 
 @media(max-width:900px){
@@ -121,7 +126,7 @@ button{font:inherit}
   .mobile-nav a{color:#fff;text-transform:uppercase;font-size:13px;padding:8px}
   .hero,.hero-content{min-height:520px}
   .home-hero{min-height:0;aspect-ratio:3/2;background:#101516}
-  .home-hero .hero-content{min-height:100%;padding:20px;justify-content:flex-end}
+  .home-hero .hero-content{min-height:100%;padding:20px;justify-content:center}
   .home-hero .hero-bg{inset:0;background-size:contain;background-repeat:no-repeat;background-position:center;transform:none!important}
   .hero-caption{max-width:100%}
   .hero-caption h1{font-size:clamp(34px,11vw,48px)}
@@ -131,8 +136,8 @@ button{font:inherit}
   .hero-content{padding:66px 20px 36px;justify-content:flex-end}
   .hero h1,.hero h1.small{font-size:46px}
   .hero-sub{font-size:17px}
-  .services{display:grid;grid-template-columns:1fr;padding:12px;background:#fff;margin-top:-14px;gap:9px}
-  .service-card{display:block;position:relative;height:144px;background:#17130f;border-color:rgba(255,255,255,.28);color:#fff;border-radius:16px;isolation:isolate}
+  .services{display:grid;grid-template-columns:1fr;padding:12px;background:transparent;margin-top:-28px;gap:9px}
+  .service-card{display:block;position:relative;height:144px;background:#17130f;color:#fff;border-radius:16px;isolation:isolate;box-shadow:0 14px 28px rgba(20,16,11,.4),0 5px 11px rgba(20,16,11,.3)}
   .service-card:hover{transform:none}
   .service-media{position:absolute;z-index:0;inset:0;width:100%;height:100%;min-height:0;background-size:cover;background-position:center}
   .service-card:nth-child(1) .service-media{background-image:url('../assets/video-card-hd.png')!important;background-size:120% auto;background-position:right center}

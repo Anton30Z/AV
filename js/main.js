@@ -60,6 +60,81 @@ if(heroBg){
   restart();
 }
 
+// Subtle 30-second matrix loop on the white page background.
+(()=>{
+  const shell=document.querySelector('.shell');
+  if(!shell || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const canvas=document.createElement('canvas');
+  canvas.className='matrix-rain';
+  canvas.setAttribute('aria-hidden','true');
+  shell.prepend(canvas);
+
+  const ctx=canvas.getContext('2d');
+  if(!ctx) return;
+
+  const alphabet='AV0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const cycle=30000;
+  const started=performance.now();
+  let width=0;
+  let height=0;
+  let streams=[];
+
+  function symbol(){
+    return alphabet[Math.floor(Math.random()*alphabet.length)];
+  }
+
+  function resizeMatrix(){
+    const ratio=Math.min(window.devicePixelRatio || 1,2);
+    width=window.innerWidth;
+    height=window.innerHeight;
+    canvas.width=Math.round(width*ratio);
+    canvas.height=Math.round(height*ratio);
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+
+    const compact=width<=900;
+    const spacing=compact ? 15 : 21;
+    streams=Array.from({length:Math.ceil(width/spacing)},(_,column)=>{
+      const size=compact ? 8+Math.random()*3 : 12+Math.random()*4;
+      const length=compact ? 20+Math.floor(Math.random()*10) : 14+Math.floor(Math.random()*9);
+      return {
+        x:column*spacing+Math.random()*10,
+        size,
+        length,
+        offset:Math.random(),
+        laps:Math.random()>.78 ? 2 : 1,
+        chars:Array.from({length},symbol)
+      };
+    });
+  }
+
+  function drawMatrix(now){
+    ctx.clearRect(0,0,width,height);
+    const progress=((now-started)%cycle)/cycle;
+
+    streams.forEach(stream=>{
+      const step=stream.size*1.22;
+      const travel=height+stream.length*step+100;
+      const head=((progress*travel*stream.laps+stream.offset*travel)%travel)-stream.length*step;
+      ctx.font=`${stream.size}px ui-monospace, SFMono-Regular, Consolas, monospace`;
+      ctx.textAlign='center';
+
+      stream.chars.forEach((char,index)=>{
+        const fade=1-index/stream.length;
+        const alpha=.065+Math.pow(fade,1.7)*.28;
+        ctx.fillStyle=`rgba(102,110,113,${alpha})`;
+        ctx.fillText(char,stream.x,head-index*step);
+      });
+    });
+
+    requestAnimationFrame(drawMatrix);
+  }
+
+  resizeMatrix();
+  window.addEventListener('resize',resizeMatrix,{passive:true});
+  requestAnimationFrame(drawMatrix);
+})();
+
 const menuBtn=document.querySelector('.menu-btn');
 const mobileNav=document.querySelector('.mobile-nav');
 if(menuBtn && mobileNav){

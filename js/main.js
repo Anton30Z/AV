@@ -1,11 +1,10 @@
 
 const data = [
-  {key:'house-dark', img:'assets/house-dark-hero.webp'},
-  {key:'house-light', img:'assets/house-light-hero.webp'},
-  {key:'video', img:'assets/video-hero-clean.webp', title:'VIDEO', ru:'Видеонаблюдение'},
-  {key:'access', img:'assets/access-hero-clean.webp', title:'ACCESS', ru:'СКУД'},
-  {key:'intercom', img:'assets/intercom-hero-clean.webp', title:'INTERCOM', ru:'Домофония'},
-  {key:'security', img:'assets/security-hero-clean.webp', title:'SECURITY', ru:'Охранные системы'}
+  {key:'house-dark', img:'assets/house-dark-hero.webp', desktopImg:'assets/house-dark-hero-wide.png'},
+  {key:'video', img:'assets/video-hero-extended.png', title:'VIDEO', ru:'Видеонаблюдение'},
+  {key:'access', img:'assets/access-hero-extended.png', title:'ACCESS', ru:'СКУД'},
+  {key:'intercom', img:'assets/intercom-hero-extended.png', title:'INTERCOM', ru:'Домофония'},
+  {key:'security', img:'assets/security-hero-extended.png', title:'SECURITY', ru:'Охранные системы'}
 ];
 
 let active = 0;
@@ -17,17 +16,22 @@ const heroCaptionTitle = document.querySelector('[data-hero-title]');
 const heroCaptionRu = document.querySelector('[data-hero-ru]');
 const cards = [...document.querySelectorAll('.service-card[data-index]')];
 let imageSwapTimer = null;
+const desktopHero = window.matchMedia('(min-width: 901px)');
+
+function heroImage(item){
+  return desktopHero.matches && item.desktopImg ? item.desktopImg : item.img;
+}
 
 function setActive(index, user=false){
   active = index;
-  cards.forEach((c,i)=>c.classList.toggle('active',i+2===index));
+  cards.forEach((c,i)=>c.classList.toggle('active',i+1===index));
   if(heroBg){
     homeHero?.classList.remove('has-caption');
     heroCaption?.setAttribute('aria-hidden','true');
     heroBg.style.opacity = '0';
     clearTimeout(imageSwapTimer);
     imageSwapTimer=setTimeout(()=>{
-      heroBg.style.backgroundImage = `url('${data[index].img}')`;
+      heroBg.style.backgroundImage = `url('${heroImage(data[index])}')`;
       heroBg.style.opacity = '1';
       heroBg.style.transform = 'scale(1.055)';
       if(heroCaptionTitle) heroCaptionTitle.textContent = data[index].title || '';
@@ -45,10 +49,16 @@ function restart(){
   timer=setInterval(()=>setActive((active+1)%data.length),5200);
 }
 cards.forEach((c,i)=>{
-  c.addEventListener('mouseenter',()=>setActive(i+2,true));
-  c.addEventListener('focusin',()=>setActive(i+2,true));
+  c.addEventListener('mouseenter',()=>setActive(i+1,true));
+  c.addEventListener('focusin',()=>setActive(i+1,true));
 });
-if(heroBg) restart();
+desktopHero.addEventListener('change',()=>{
+  if(heroBg) heroBg.style.backgroundImage = `url('${heroImage(data[active])}')`;
+});
+if(heroBg){
+  setActive(0);
+  restart();
+}
 
 const menuBtn=document.querySelector('.menu-btn');
 const mobileNav=document.querySelector('.mobile-nav');

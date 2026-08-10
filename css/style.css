@@ -51,15 +51,19 @@ button{font:inherit}
 .hero-sub .dot{color:var(--gold-2);padding:0 10px}
 
 .services{display:flex;gap:16px;padding:0 34px 34px;margin-top:-46px;position:relative;z-index:5}
-.service-card{flex:1 1 25%;min-width:0;border:1px solid var(--line);border-radius:18px;background:rgba(250,247,240,.96);overflow:hidden;transition:flex .45s cubic-bezier(.2,.7,.2,1),transform .35s ease,box-shadow .35s ease}
+.service-card{position:relative;isolation:isolate;flex:1 1 25%;min-width:0;height:440px;border:1px solid var(--line);border-radius:18px;background:#17130f;color:#fff;overflow:hidden;transition:flex .45s cubic-bezier(.2,.7,.2,1),transform .35s ease,box-shadow .35s ease}
 .service-card:hover{flex-grow:1.65;transform:translateY(-6px);box-shadow:0 18px 35px rgba(32,25,18,.12)}
-.service-media{height:220px;background-size:cover;background-position:center;position:relative}
-.service-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.24),transparent 55%)}
-.icon-medallion{width:72px;height:72px;border-radius:50%;background:var(--paper-2);border:1px solid var(--line);margin:-36px auto 0;position:relative;z-index:3;display:grid;place-items:center;color:var(--gold);font-size:30px}
-.service-body{padding:16px 28px 28px;min-height:220px}
+.service-media{position:absolute;z-index:0;inset:0;height:100%;background-size:cover;background-position:center}
+.service-card:nth-child(1) .service-media{background-position:25% center}
+.service-card:nth-child(2) .service-media{background-position:24% center}
+.service-card:nth-child(3) .service-media{background-position:22% center}
+.service-card:nth-child(4) .service-media{background-position:24% center}
+.service-media::after{content:"";position:absolute;z-index:1;inset:42% 0 0;background:rgba(8,8,7,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 100%)}
+.icon-medallion{width:72px;height:72px;border-radius:50%;background:var(--paper-2);border:1px solid var(--line);margin:0;position:absolute;z-index:3;top:184px;left:50%;transform:translateX(-50%);display:grid;place-items:center;color:var(--gold);font-size:30px}
+.service-body{position:absolute;z-index:2;inset:220px 0 0;padding:52px 28px 28px;min-height:0;text-shadow:0 2px 10px rgba(0,0,0,.85)}
 .service-title{text-align:center;font-family:var(--serif);font-size:25px;letter-spacing:.04em}
-.service-ru{text-align:center;color:#3e3d39;margin-top:4px}
-.service-list{margin:26px 0 0;padding:0;list-style:none;color:#494742;font-size:14px;line-height:1.9}
+.service-ru{text-align:center;color:#e7e1d8;margin-top:4px}
+.service-list{margin:26px 0 0;padding:0;list-style:none;color:#eee9e1;font-size:14px;line-height:1.9}
 .service-list li::before{content:"•";color:var(--gold);margin-right:9px}
 .card-arrow{display:flex;justify-content:flex-end;margin-top:16px;color:var(--gold);font-size:22px}
 
@@ -123,16 +127,21 @@ button{font:inherit}
   .hero h1,.hero h1.small{font-size:46px}
   .hero-sub{font-size:17px}
   .services{display:grid;grid-template-columns:1fr;padding:12px;background:#111;margin-top:0;gap:9px}
-  .service-card{display:grid;grid-template-columns:44% 56%;height:144px;background:#17130f;border-color:rgba(255,255,255,.22);color:#fff;border-radius:16px}
+  .service-card{display:block;position:relative;height:144px;background:#17130f;border-color:rgba(255,255,255,.28);color:#fff;border-radius:16px;isolation:isolate}
   .service-card:hover{transform:none}
-  .service-media{height:100%;min-height:0}
+  .service-media{position:absolute;z-index:0;inset:0;width:100%;height:100%;min-height:0;background-size:cover;background-position:center}
+  .service-card:nth-child(1) .service-media{background-image:url('../assets/video-card-hd.png')!important;background-position:center}
+  .service-card:nth-child(2) .service-media{background-image:url('../assets/access-card-hd.png')!important;background-position:center}
+  .service-card:nth-child(3) .service-media{background-image:url('../assets/intercom-card-hd-v2.png')!important;background-position:center}
+  .service-card:nth-child(4) .service-media{background-image:url('../assets/security-card-hd-v2.png')!important;background-position:center}
+  .service-media::after{z-index:1;inset:0 0 0 40%;background:rgba(8,8,7,.58);-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%)}
   .icon-medallion{display:none}
-  .service-body{padding:22px 18px;min-height:0;display:flex;flex-direction:column;justify-content:center}
-  .service-title,.service-ru{text-align:left}
-  .service-title{font-size:22px}
-  .service-ru{color:#ded8cf;margin-top:6px}
+  .service-body{position:relative;z-index:2;inset:auto;width:60%;height:100%;margin:0 0 0 40%;padding:18px;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+  .service-title,.service-ru{text-align:center}
+  .service-title{font-size:18px;letter-spacing:.035em}
+  .service-ru{color:#f0ece5;margin-top:6px;font-size:12px;line-height:1.25}
   .service-list{display:none}
-  .card-arrow{position:absolute;right:18px}
+  .card-arrow{display:none}
   .inner{padding:18px 14px 26px}
   .info-grid{grid-template-columns:1fr}
   .info-card{min-height:0}

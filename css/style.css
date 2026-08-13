@@ -54,15 +54,16 @@ button{font:inherit}
 .hero-sub .dot{color:var(--gold-2);padding:0 10px}
 
 .services{display:flex;gap:16px;padding:0 34px 34px;margin-top:-46px;position:relative;z-index:5}
-.service-card{position:relative;isolation:isolate;flex:1 1 25%;min-width:0;height:440px;border:0;border-radius:18px;background:#17130f;color:#fff;overflow:hidden;box-shadow:0 22px 46px rgba(20,16,11,.38),0 7px 16px rgba(20,16,11,.28);transition:flex .45s cubic-bezier(.2,.7,.2,1),transform .35s ease,box-shadow .35s ease}
-.service-card::after{content:"";position:absolute;z-index:4;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 3px 5px rgba(255,255,255,.28),inset 0 -4px 7px rgba(0,0,0,.58),inset 3px 0 5px rgba(255,255,255,.12),inset -3px 0 6px rgba(0,0,0,.34)}
+.service-card{position:relative;isolation:isolate;flex:1 1 25%;min-width:0;height:440px;border:0;border-radius:18px;background:transparent;color:#fff;overflow:hidden;box-shadow:0 22px 46px rgba(20,16,11,.38),0 7px 16px rgba(20,16,11,.28);transition:flex .45s cubic-bezier(.2,.7,.2,1),transform .35s ease,box-shadow .35s ease}
 .service-card:hover{flex-grow:1.65;transform:translateY(-6px);box-shadow:0 30px 58px rgba(20,16,11,.44),0 10px 20px rgba(20,16,11,.32)}
-.service-media{position:absolute;z-index:0;inset:0;height:100%;background-size:cover;background-position:center}
-.service-card:nth-child(1) .service-media{background-position:25% center}
-.service-card:nth-child(2) .service-media{background-position:24% center}
-.service-card:nth-child(3) .service-media{background-position:22% center}
-.service-card:nth-child(4) .service-media{background-position:24% center}
-.service-media::after{content:"";position:absolute;z-index:1;inset:42% 0 0;background:rgba(8,8,7,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 100%)}
+.service-media{--card-radius:18px;--frame-inset:10px;--frame-width:4.5px;--card-size:cover;--card-position:center;--card-overlay:linear-gradient(to bottom,transparent 38%,rgba(8,8,7,.48) 58%,rgba(8,8,7,.76) 100%);position:absolute;z-index:0;inset:0;height:100%;border-radius:inherit;background:transparent}
+.service-card:nth-child(1) .service-media{--card-position:25% center}
+.service-card:nth-child(2) .service-media{--card-position:24% center}
+.service-card:nth-child(3) .service-media{--card-position:22% center}
+.service-card:nth-child(4) .service-media{--card-position:24% center}
+.service-media::before,.service-media::after{content:"";position:absolute;inset:0;border-radius:inherit;background-repeat:no-repeat;background-position:var(--card-position);background-size:var(--card-size);pointer-events:none}
+.service-media::before{background-image:var(--card-image);padding:var(--frame-inset);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.service-media::after{background-image:var(--card-overlay),var(--card-image);background-position:center,var(--card-position);background-size:100% 100%,var(--card-size);clip-path:inset(calc(var(--frame-inset) + var(--frame-width)) round calc(var(--card-radius) - var(--frame-inset) - var(--frame-width)))}
 .icon-medallion{display:none}
 .service-body{position:absolute;z-index:2;inset:220px 0 0;padding:52px 28px 28px;min-height:0;text-shadow:0 2px 10px rgba(0,0,0,.85)}
 .service-title{text-align:center;font-family:var(--serif);font-size:25px;letter-spacing:.04em}
@@ -164,14 +165,13 @@ button{font:inherit}
   .hero h1,.hero h1.small{font-size:46px}
   .hero-sub{font-size:17px}
   .services{display:grid;grid-template-columns:1fr;padding:12px;background:transparent;margin-top:-28px;gap:9px}
-  .service-card{display:block;position:relative;height:144px;background:#17130f;color:#fff;border-radius:16px;isolation:isolate;box-shadow:0 14px 28px rgba(20,16,11,.4),0 5px 11px rgba(20,16,11,.3)}
+  .service-card{display:block;position:relative;height:144px;background:transparent;color:#fff;border-radius:16px;isolation:isolate;box-shadow:0 14px 28px rgba(20,16,11,.4),0 5px 11px rgba(20,16,11,.3)}
   .service-card:hover{transform:none}
-  .service-media{position:absolute;z-index:0;inset:0;width:100%;height:100%;min-height:0;background-size:cover;background-position:center}
-  .service-card:nth-child(1) .service-media{background-image:url('../assets/video-card-hd.png')!important;background-size:120% auto;background-position:right center}
-  .service-card:nth-child(2) .service-media{background-image:url('../assets/access-card-hd.png')!important;background-size:120% auto;background-position:right center}
-  .service-card:nth-child(3) .service-media{background-image:url('../assets/intercom-card-hd-v2.png')!important;background-size:120% auto;background-position:56% center}
-  .service-card:nth-child(4) .service-media{background-image:url('../assets/security-card-hd-v2.png')!important;background-size:120% auto;background-position:right center}
-  .service-media::after{z-index:1;inset:0;background:rgba(8,8,7,.74);-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px);-webkit-mask-image:radial-gradient(ellipse 88% 150% at 100% 100%,#000 0%,#000 58%,rgba(0,0,0,.42) 78%,transparent 100%);mask-image:radial-gradient(ellipse 88% 150% at 100% 100%,#000 0%,#000 58%,rgba(0,0,0,.42) 78%,transparent 100%);opacity:1}
+  .service-media{--card-radius:16px;--frame-inset:7px;--frame-width:3px;--card-overlay:radial-gradient(ellipse 88% 150% at 100% 100%,rgba(8,8,7,.74) 0%,rgba(8,8,7,.74) 58%,rgba(8,8,7,.32) 78%,transparent 100%);position:absolute;z-index:0;inset:0;width:100%;height:100%;min-height:0}
+  .service-card:nth-child(1) .service-media{--card-image:url('../assets/video-card-hd.png');--card-size:120% auto;--card-position:right center}
+  .service-card:nth-child(2) .service-media{--card-image:url('../assets/access-card-hd.png');--card-size:120% auto;--card-position:right center}
+  .service-card:nth-child(3) .service-media{--card-image:url('../assets/intercom-card-hd-v2.png');--card-size:120% auto;--card-position:56% center}
+  .service-card:nth-child(4) .service-media{--card-image:url('../assets/security-card-hd-v2.png');--card-size:120% auto;--card-position:right center}
   .icon-medallion{display:none}
   .service-body{position:relative;z-index:2;inset:auto;width:60%;height:100%;margin:0 0 0 40%;padding:18px;min-height:0;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;text-align:right;text-shadow:0 2px 10px rgba(0,0,0,.85)}
   .service-title,.service-ru{text-align:right}

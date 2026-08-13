@@ -135,6 +135,101 @@ if(heroBg){
   requestAnimationFrame(drawMatrix);
 })();
 
+// Compact contacts modal used by desktop and mobile navigation.
+(()=>{
+  const contactTriggers=[...document.querySelectorAll('a[href$="contacts.html"]')];
+  if(!contactTriggers.length) return;
+
+  const modal=document.createElement('div');
+  modal.className='contact-modal';
+  modal.hidden=true;
+  modal.innerHTML=`
+    <div class="contact-modal-backdrop" data-contact-close></div>
+    <section class="contact-dialog" role="dialog" aria-modal="true" aria-labelledby="contact-dialog-title" tabindex="-1">
+      <button class="contact-modal-close" type="button" aria-label="Закрыть" data-contact-close>×</button>
+      <div class="contact-modal-kicker">AV</div>
+      <h2 id="contact-dialog-title">Контакты</h2>
+      <div class="contact-modal-grid">
+        <article class="contact-modal-card">
+          <h3>Телефон</h3>
+          <button class="contact-reveal" type="button" data-contact="phone">Нажмите, чтобы показать</button>
+        </article>
+        <article class="contact-modal-card">
+          <h3>Почта</h3>
+          <button class="contact-reveal" type="button" data-contact="email">Нажмите, чтобы показать</button>
+        </article>
+      </div>
+    </section>`;
+  document.body.append(modal);
+
+  const dialog=modal.querySelector('.contact-dialog');
+  let returnFocus=null;
+  let hideTimer=null;
+
+  function openContacts(event){
+    event?.preventDefault();
+    clearTimeout(hideTimer);
+    returnFocus=event?.currentTarget || document.activeElement;
+    modal.hidden=false;
+    document.body.classList.add('contact-modal-open');
+    document.querySelector('.mobile-nav')?.classList.remove('open');
+    requestAnimationFrame(()=>{
+      modal.classList.add('is-open');
+      dialog.focus();
+    });
+  }
+
+  function closeContacts(){
+    if(modal.hidden) return;
+    modal.classList.remove('is-open');
+    document.body.classList.remove('contact-modal-open');
+    hideTimer=setTimeout(()=>{
+      modal.querySelectorAll('.contact-value[data-contact]').forEach(link=>{
+        const button=document.createElement('button');
+        button.className='contact-reveal';
+        button.type='button';
+        button.dataset.contact=link.dataset.contact;
+        button.textContent='Нажмите, чтобы показать';
+        link.replaceWith(button);
+      });
+      modal.hidden=true;
+      returnFocus?.focus?.();
+    },360);
+  }
+
+  contactTriggers.forEach(trigger=>trigger.addEventListener('click',openContacts));
+  modal.querySelectorAll('[data-contact-close]').forEach(control=>control.addEventListener('click',closeContacts));
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && !modal.hidden) closeContacts();
+  });
+})();
+
+// Reveal contact details only after a deliberate user action.
+(()=>{
+  const encoded={
+    phone:[43,55,32,57,49,49,32,52,56,50,32,55,51,32,51,56],
+    email:[51,48,110,111,118,101,109,98,101,114,64,109,97,105,108,46,114,117]
+  };
+
+  document.addEventListener('click',event=>{
+    const button=event.target.closest?.('.contact-reveal[data-contact]');
+    if(!button) return;
+
+    const type=button.dataset.contact;
+    const codes=encoded[type];
+    if(!codes) return;
+
+    const value=String.fromCharCode(...codes);
+    const link=document.createElement('a');
+    link.className='contact-value';
+    link.dataset.contact=type;
+    link.textContent=value;
+    link.href=type==='phone' ? `tel:${value.replace(/\s/g,'')}` : `mailto:${value}`;
+    button.replaceWith(link);
+    link.focus();
+  });
+})();
+
 const menuBtn=document.querySelector('.menu-btn');
 const mobileNav=document.querySelector('.mobile-nav');
 if(menuBtn && mobileNav){

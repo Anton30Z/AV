@@ -121,8 +121,8 @@ if(heroBg){
 
       stream.chars.forEach((char,index)=>{
         const fade=1-index/stream.length;
-        const alpha=.065+Math.pow(fade,1.7)*.28;
-        ctx.fillStyle=`rgba(102,110,113,${alpha})`;
+        const alpha=Math.min(.13+Math.pow(fade,1.7)*.56,.72);
+        ctx.fillStyle=`rgba(82,89,92,${alpha})`;
         ctx.fillText(char,stream.x,head-index*step);
       });
     });

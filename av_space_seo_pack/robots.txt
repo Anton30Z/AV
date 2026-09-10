@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /av_space_seo_pack/
+Disallow: /Google_search.html
+Disallow: /Yandex_search.html
+
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term
+
+Sitemap: https://www.a-v.space/sitemap.xml

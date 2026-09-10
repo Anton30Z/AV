@@ -1,0 +1,38 @@
+{
+  "home_graph": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://www.a-v.space/#website",
+        "url": "https://www.a-v.space/",
+        "name": "AV",
+        "inLanguage": "ru-RU"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://www.a-v.space/#organization",
+        "name": "AV",
+        "url": "https://www.a-v.space/",
+        "logo": "https://www.a-v.space/assets/favicon.svg",
+        "description": "Проектирование и монтаж систем безопасности в Калининграде и Калининградской области.",
+        "areaServed": [
+          {"@type": "City", "name": "Калининград"},
+          {"@type": "AdministrativeArea", "name": "Калининградская область"}
+        ]
+      }
+    ]
+  },
+  "service_template": {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "ЗАМЕНИТЬ НА НАЗВАНИЕ УСЛУГИ",
+    "serviceType": "ЗАМЕНИТЬ НА ТИП УСЛУГИ",
+    "provider": {"@id": "https://www.a-v.space/#organization"},
+    "areaServed": [
+      {"@type": "City", "name": "Калининград"},
+      {"@type": "AdministrativeArea", "name": "Калининградская область"}
+    ],
+    "url": "ЗАМЕНИТЬ НА КАНОНИЧЕСКИЙ URL"
+  }
+}

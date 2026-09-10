@@ -1,10 +1,15 @@
 
+const METRIKA_ID=111692841;
+function reachMetrikaGoal(goal){
+  if(typeof window.ym==='function') window.ym(METRIKA_ID,'reachGoal',goal);
+}
+
 const data = [
-  {key:'house-dark', img:'assets/house-dark-hero.webp', desktopImg:'assets/house-dark-hero-wide.png'},
-  {key:'video', img:'assets/video-hero-extended.png', title:'VIDEO', ru:'Видеонаблюдение'},
-  {key:'access', img:'assets/access-hero-extended.png', title:'ACCESS', ru:'СКУД'},
-  {key:'intercom', img:'assets/intercom-hero-extended.png', title:'INTERCOM', ru:'Домофония'},
-  {key:'security', img:'assets/security-hero-extended.png', title:'SECURITY', ru:'Охранные системы'}
+  {key:'house-dark', img:'assets/house-dark-hero.webp', fallback:'assets/house-dark-hero.webp', desktopImg:'assets/house-dark-hero-wide.webp', desktopFallback:'assets/house-dark-hero-wide.png'},
+  {key:'video', img:'assets/video-hero-extended.webp', fallback:'assets/video-hero-extended.png', title:'VIDEO', ru:'Видеонаблюдение'},
+  {key:'access', img:'assets/access-hero-extended.webp', fallback:'assets/access-hero-extended.png', title:'ACCESS', ru:'СКУД'},
+  {key:'intercom', img:'assets/intercom-hero-extended.webp', fallback:'assets/intercom-hero-extended.png', title:'INTERCOM', ru:'Домофония'},
+  {key:'security', img:'assets/security-hero-extended.webp', fallback:'assets/security-hero-extended.png', title:'SECURITY', ru:'Охранные системы'}
 ];
 
 let active = 0;
@@ -16,10 +21,34 @@ const heroCaptionTitle = document.querySelector('[data-hero-title]');
 const heroCaptionRu = document.querySelector('[data-hero-ru]');
 const cards = [...document.querySelectorAll('.service-card[data-index]')];
 let imageSwapTimer = null;
+let heroRequest = 0;
 const desktopHero = window.matchMedia('(min-width: 901px)');
 
-function heroImage(item){
-  return desktopHero.matches && item.desktopImg ? item.desktopImg : item.img;
+function heroSource(item){
+  if(desktopHero.matches && item.desktopImg){
+    return {modern:item.desktopImg,fallback:item.desktopFallback || item.desktopImg};
+  }
+  return {modern:item.img,fallback:item.fallback || item.img};
+}
+
+function swapHero(index,url,request){
+  if(!heroBg || request!==heroRequest) return;
+  clearTimeout(imageSwapTimer);
+  heroBg.style.opacity='0';
+  imageSwapTimer=setTimeout(()=>{
+    if(request!==heroRequest) return;
+    heroBg.style.backgroundImage=`url('${url}')`;
+    heroBg.style.opacity='1';
+    heroBg.style.transform='scale(1.055)';
+    if(heroCaptionTitle) heroCaptionTitle.textContent=data[index].title || '';
+    if(heroCaptionRu) heroCaptionRu.textContent=data[index].ru || '';
+    const showCaption=Boolean(data[index].title);
+    homeHero?.classList.toggle('has-caption',showCaption);
+    heroCaption?.setAttribute('aria-hidden',String(!showCaption));
+    setTimeout(()=>{
+      if(request===heroRequest) heroBg.style.transform='scale(1.035)';
+    },1400);
+  },180);
 }
 
 function setActive(index, user=false){
@@ -28,19 +57,12 @@ function setActive(index, user=false){
   if(heroBg){
     homeHero?.classList.remove('has-caption');
     heroCaption?.setAttribute('aria-hidden','true');
-    heroBg.style.opacity = '0';
-    clearTimeout(imageSwapTimer);
-    imageSwapTimer=setTimeout(()=>{
-      heroBg.style.backgroundImage = `url('${heroImage(data[index])}')`;
-      heroBg.style.opacity = '1';
-      heroBg.style.transform = 'scale(1.055)';
-      if(heroCaptionTitle) heroCaptionTitle.textContent = data[index].title || '';
-      if(heroCaptionRu) heroCaptionRu.textContent = data[index].ru || '';
-      const showCaption = Boolean(data[index].title);
-      homeHero?.classList.toggle('has-caption',showCaption);
-      heroCaption?.setAttribute('aria-hidden',String(!showCaption));
-      setTimeout(()=> heroBg.style.transform = 'scale(1.035)', 1400);
-    },260);
+    const request=++heroRequest;
+    const source=heroSource(data[index]);
+    const probe=new Image();
+    probe.onload=()=>swapHero(index,source.modern,request);
+    probe.onerror=()=>swapHero(index,source.fallback,request);
+    probe.src=source.modern;
   }
   if(user) restart();
 }
@@ -53,11 +75,24 @@ cards.forEach((c,i)=>{
   c.addEventListener('focusin',()=>setActive(i+1,true));
 });
 desktopHero.addEventListener('change',()=>{
-  if(heroBg) heroBg.style.backgroundImage = `url('${heroImage(data[active])}')`;
+  if(heroBg) setActive(active);
 });
 if(heroBg){
-  setActive(0);
   restart();
+  const preloadHeroes=()=>{
+    if(navigator.connection?.saveData) return;
+    let index=1;
+    const next=()=>{
+      if(index>=data.length) return;
+      const source=heroSource(data[index++]);
+      const image=new Image();
+      image.onload=image.onerror=()=>setTimeout(next,260);
+      image.src=source.modern;
+    };
+    if('requestIdleCallback' in window) requestIdleCallback(next,{timeout:1800});
+    else setTimeout(next,700);
+  };
+  window.addEventListener('load',preloadHeroes,{once:true});
 }
 
 // Subtle 30-second matrix loop on the white page background.
@@ -168,6 +203,7 @@ if(heroBg){
 
   function openContacts(event){
     event?.preventDefault();
+    reachMetrikaGoal('contacts_open');
     clearTimeout(hideTimer);
     returnFocus=event?.currentTarget || document.activeElement;
     modal.hidden=false;
@@ -218,6 +254,7 @@ if(heroBg){
     const type=button.dataset.contact;
     const codes=encoded[type];
     if(!codes) return;
+    reachMetrikaGoal(type==='phone' ? 'contact_phone_reveal' : 'contact_email_reveal');
 
     const value=String.fromCharCode(...codes);
     const link=document.createElement('a');
@@ -227,6 +264,12 @@ if(heroBg){
     link.href=type==='phone' ? `tel:${value.replace(/\s/g,'')}` : `mailto:${value}`;
     button.replaceWith(link);
     link.focus();
+  });
+
+  document.addEventListener('click',event=>{
+    const link=event.target.closest?.('.contact-value[data-contact]');
+    if(!link) return;
+    reachMetrikaGoal(link.dataset.contact==='phone' ? 'contact_phone_click' : 'contact_email_click');
   });
 })();
 
